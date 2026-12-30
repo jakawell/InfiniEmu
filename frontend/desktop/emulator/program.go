@@ -273,6 +273,9 @@ func LoadELF(r io.ReaderAt, loadSymbols bool) (*Program, error) {
 	defer elff.Close()
 
 	for i, sec := range elff.Progs {
+		if sec.Type != elf.PT_LOAD || sec.Filesz == 0 {
+	        continue
+	    }
 		start := sec.Paddr
 
 		mem := make([]byte, sec.Memsz)
